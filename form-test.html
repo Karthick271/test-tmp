@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Data Manager — Form</title>
+<style>
+  :root{
+    --maxw: 760px;
+    --accent:#2f4956; /* left label background */
+    --muted:#8f9aa1;
+    --card-bg: #fff;
+    --page-bg: #f5f7f8;
+    --radius: 12px;
+    --shadow: 0 12px 28px rgba(20,30,40,0.12), inset 0 -2px 0 rgba(0,0,0,0.02);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+
+  body{
+    margin:0;
+    background: linear-gradient(180deg, #f8fafb 0%, var(--page-bg) 100%);
+    color:#263238;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:40px 20px;
+    display:flex;
+    justify-content:center;
+  }
+
+  .container{
+    width:100%;
+    max-width: var(--maxw);
+  }
+
+  h1{
+    text-align:center;
+    margin:0 0 6px;
+    font-size:22px;
+    letter-spacing:0.2px;
+  }
+  .hint{
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:22px;
+  }
+
+  form{
+    background:transparent;
+    margin-bottom:34px;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns: 1fr 220px;
+    gap:14px 18px;
+    align-items:center;
+  }
+
+  label{
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:6px;
+    display:block;
+  }
+
+  .field{
+    display:flex;
+    flex-direction:column;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  select,
+  input[type="date"]{
+    height:36px;
+    padding:6px 10px;
+    border-radius:4px;
+    border:1px solid #d6dde0;
+    background:white;
+    box-sizing:border-box;
+    font-size:14px;
+  }
+
+  /* full-width rows */
+  .full-row{
+    grid-column: 1 / -1;
+  }
+
+  /* Participants header */
+  .participants-head{
+    margin-top:18px;
+    text-align:center;
+  }
+  .participants-sub{
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:14px;
+  }
+
+  /* Participant card style */
+  .participant-card{
+    display:flex;
+    gap:18px;
+    align-items:center;
+    background:var(--card-bg);
+    border-radius:12px;
+    box-shadow: var(--shadow);
+    padding:18px;
+    margin-bottom:20px;
+  }
+
+  .left-label{
+    min-width:140px;
+    max-width:140px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: linear-gradient(180deg, var(--accent), #495f68);
+    color:#fff;
+    border-radius:8px;
+    padding:16px;
+    font-weight:600;
+    font-size:13px;
+    text-align:center;
+    box-shadow: 0 6px 14px rgba(20,30,40,0.08);
+  }
+
+  .card-controls{
+    flex:1;
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+
+  .card-controls input[type="text"]{
+    flex:1;
+  }
+
+  .small{
+    width:120px;
+  }
+
+  .muted-note{
+    color:var(--muted);
+    font-size:12px;
+    margin-left:6px;
+  }
+
+  .actions{
+    text-align:center;
+    margin-top:8px;
+  }
+
+  .btn{
+    border:0;
+    padding:10px 14px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:600;
+    font-size:13px;
+  }
+  .btn-primary{
+    background:#2f6f8a;
+    color:white;
+    margin-right:8px;
+  }
+  .btn-ghost{
+    background:transparent;
+    color:#2f4956;
+    border:1px solid rgba(47,73,86,0.08);
+  }
+
+  /* responsive */
+  @media (max-width:720px){
+    .grid{ grid-template-columns: 1fr; }
+    .left-label{ min-width:88px; max-width:88px; padding:12px; font-size:12px; }
+    .card-controls{ flex-direction:column; align-items:stretch; }
+    .card-controls input[type="text"]{ width:100%; }
+  }
+
+  footer{
+    text-align:center;
+    margin-top:28px;
+    color:var(--muted);
+    font-size:13px;
+  }
+
+  .icon-date{
+    display:inline-block;
+    width:34px;
+    height:34px;
+    border-radius:4px;
+    border:1px solid #d6dde0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:white;
+    cursor:pointer;
+  }
+
+  .row{
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+
+  .remove-btn{
+    background:transparent;
+    border:0;
+    color:#b33;
+    cursor:pointer;
+    font-weight:700;
+  }
+
+</style>
+</head>
+<body>
+  <main class="container" role="main">
+    <h1>Data Manager</h1>
+    <p class="hint">Enter the data of the contact person of the reservation (mandatory)</p>
+
+    <form id="dataForm" autocomplete="off" onsubmit="return false;">
+      <div class="grid">
+        <div class="field">
+          <label for="surname">Surname</label>
+          <input id="surname" name="surname" type="text" value="HM" />
+        </div>
+
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" value="SRL" />
+        </div>
+
+        <div class="field">
+          <label for="sex">Sex</label>
+          <select id="sex" name="sex">
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="country">Country</label>
+          <select id="country" name="country">
+            <option>Italy</option>
+            <option>United States</option>
+            <option>United Kingdom</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="city">City</label>
+          <input id="city" name="city" type="text" value="Roma" />
+        </div>
+
+        <div class="field">
+          <label for="birthdate">Birthdate</label>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input id="birthdate" name="birthdate" type="date" class="small" value="1993-01-01" />
+            <span class="icon-date" title="Pick a date" onclick="document.getElementById('birthdate').showPicker && document.getElementById('birthdate').showPicker()">📅</span>
+          </div>
+        </div>
+
+        <div class="field full-row">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" value="abc@gmail.com" />
+        </div>
+
+        <div class="field full-row">
+          <label for="confirm-email">Confirm email</label>
+          <input id="confirm-email" name="confirm-email" type="email" value="abc@gmail.com" />
+        </div>
+
+        <div class="field">
+          <label for="mobile">Mobile number</label>
+          <input id="mobile" name="mobile" type="tel" value="123" />
+        </div>
+
+        <div class="field">
+          <label for="lang">Language</label>
+          <select id="lang" name="lang">
+            <option>Inglese</option>
+            <option>Italiano</option>
+            <option>Español</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="participants-head">
+        <h2 style="margin:14px 0 6px; font-size:18px;">Participants List</h2>
+        <div class="participants-sub">Enter the details of all the participants of the visit</div>
+      </div>
+
+      <div id="participants">
+        <!-- participant items inserted here -->
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="addParticipant" type="button">+ Add Participant</button>
+        <button class="btn btn-ghost" type="button" onclick="saveForm()">Save</button>
+      </div>
+    </form>
+
+    <footer>Made with a little CSS love — adjust labels & validation as needed.</footer>
+  </main>
+
+<script>
+  // Example participant data to match screenshot
+  const initialParticipants = [
+    { ticket: 'Full Price Ticket', seat: '', name: 'Chelsea Piel' },
+    { ticket: 'Full Price Ticket', seat: '', name: 'Austin Zane' },
+    { ticket: 'Full Price Ticket', seat: '', name: 'Sophie Lamarche - Parlor de Corbior' }
+  ];
+
+  function renderParticipant(item, idx){
+    const wrapper = document.createElement('div');
+    wrapper.className = 'participant-card';
+    wrapper.dataset.index = idx;
+
+    const left = document.createElement('div');
+    left.className = 'left-label';
+    left.textContent = item.ticket;
+
+    const controls = document.createElement('div');
+    controls.className = 'card-controls';
+
+    const seat = document.createElement('input');
+    seat.type = 'text';
+    seat.placeholder = 'Seat / Code';
+    seat.value = item.seat || '';
+    seat.className = 'small';
+
+    const name = document.createElement('input');
+    name.type = 'text';
+    name.placeholder = 'Participant Name';
+    name.value = item.name || '';
+
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'remove-btn';
+    remove.title = 'Remove participant';
+    remove.textContent = '✕';
+    remove.onclick = () => {
+      wrapper.remove();
+    };
+
+    controls.appendChild(seat);
+    controls.appendChild(name);
+    controls.appendChild(remove);
+
+    wrapper.appendChild(left);
+    wrapper.appendChild(controls);
+    return wrapper;
+  }
+
+  const container = document.getElementById('participants');
+
+  function addParticipant(item){
+    const idx = container.children.length;
+    container.appendChild(renderParticipant(item || { ticket:'Full Price Ticket', seat:'', name:'' }, idx));
+  }
+
+  // initial
+  initialParticipants.forEach(p => addParticipant(p));
+
+  document.getElementById('addParticipant').addEventListener('click', ()=> addParticipant());
+
+  function saveForm(){
+    // straightforward gather — no server here
+    const form = document.getElementById('dataForm');
+    const data = {
+      surname: form.surname.value,
+      name: form.name.value,
+      sex: form.sex.value,
+      country: form.country.value,
+      city: form.city.value,
+      birthdate: form.birthdate.value,
+      email: form.email.value,
+      confirmEmail: form['confirm-email'].value,
+      mobile: form.mobile.value,
+      lang: form.lang.value,
+      participants: Array.from(document.querySelectorAll('.participant-card')).map(card=>{
+        const inputs = card.querySelectorAll('input');
+        return { ticket: card.querySelector('.left-label').textContent || '', seat: inputs[0].value, name: inputs[1].value };
+      })
+    };
+    console.log('Collected form data:', data);
+    alert('Form collected — check console. (This demo doesn\'t POST anywhere.)');
+  }
+</script>
+</body>
+</html>
